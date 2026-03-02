@@ -1,0 +1,335 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	TITLE SLIDE
+%----------------------------------------------------------------------------------------
+\documentclass{beamer}
+\definecolor{myGold}{RGB}{255,255,255}
+\setbeamercolor{structure}{fg=green!45!blue!90}
+
+%\setbeamercolor{normal text}{fg=myGold}
+\usetheme{Antibes}
+%\setbeamercolor{normal text}{fg=myGold}
+%\usetheme{Warsaw}
+\usepackage{multicol}
+\usepackage{textpos}
+\usepackage{epigraph}
+\usepackage{dirtytalk}
+\usepackage{textcomp}
+\usepackage{wrapfig}
+\addtobeamertemplate{frametitle}{}{%
+\begin{textblock*}{200mm}(.98\textwidth,-1cm)
+\includegraphics[height=1cm,width=1cm]{cdac1.png}
+\end{textblock*}}
+\begin{document}
+\setbeamertemplate{background canvas}{\includegraphics[width=\paperwidth,height=\paperheight]{1.png}}
+
+\title[Git and Github]{Git and Github}  
+%\subtitle{Association Rules}
+%\author{\includegraphics[height=.2cm,width=1cm]{cdaclogo.png}
+%\includegraphics[height=.2cm,width=1cm]{cdaclogoe.png}
+\author[STDC]{\includegraphics[height=1cm,width=1cm]{cdaclogo.png}}
+\date{\today} 
+\maketitle
+\frame{\frametitle{Table of contents} 
+    \begin{multicols*}{2}
+    \small{\tableofcontents}
+    \end{multicols*}
+    }
+
+
+%----------------------------------------------------------------------------------------
+%	PRESENTATION BODY SLIDES
+%----------------------------------------------------------------------------------------
+
+%\section{Python} % Sections are added in order to organize your presentation into discrete blocks, all sections and subsections are automatically output to the table of contents as an overview of the talk but NOT output in the presentation as separate slides
+
+%------------------------------------------------
+\section{Version Control Systems}
+
+\begin{frame}
+\frametitle{Introduction to Version Control Systems}
+ \begin{itemize}
+ \item Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later.
+ \item It allows to revert selected files back to a previous state
+ \item It allows to revert the entire project back to a
+previous state
+ \item It allows to compare changes over time
+  \item It allows to see who last modified something that might be causing
+a problem
+ \item It allows to see who introduced an issue and when
+\end{itemize} 	
+\end{frame}
+%------------------------------------------------
+\subsection{Local Version Control Systems}
+\begin{frame}
+\frametitle{Local Verion Control Systems}
+\begin{figure}
+    \centering
+    \includegraphics[height=6cm,width=8cm]{lvc.png}
+   \end{figure}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Local Verion Control Systems}
+ \begin{itemize}
+  \item Many people’s version-control method of choice is to copy files into another directory.
+  \item This approach is common and simple, but error prone.
+  \item It is easy to forget which directory and accidentally write
+to the wrong file or copy over files.
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\subsection{Centralized Version Control Systems}
+\begin{frame}
+\frametitle{Centralized Verion Control Systems}
+\begin{figure}
+    \centering
+    \includegraphics[height=5cm,width=8cm]{svc.png}
+   \end{figure}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Centralized Version Control Systems}
+ \begin{itemize}
+  \item These systems (such as CVS, Subversion) have a single server that contains all the versioned files, and a number of clients that check out files from that central place.
+  \item Everyone knows to a certain degree what everyone else on the project is doing. 
+  \item Administrators have fine-grained control over who can do what, and it’s far easier to administer a CVCS.
+\item Single point of failure affects entire systems.
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\subsection{Distributed Version Control Systems}
+\begin{frame}
+\frametitle{Distributed Version Control Systems}
+\begin{figure}
+    \centering
+    \includegraphics[height=6cm,width=8cm]{dvc.png}
+   \end{figure}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Distributed Version Control Systems}
+\begin{itemize}
+    \item  In a DVCS (such as Git), clients don’t just check out the latest snapshot of the files, they fully mirror the repository, including its full history. 
+    \item So if any server dies, and these systems were
+collaborating via that server, any of the client repositories can be copied back up to the server to
+restore it. 
+\item Every clone is really a full backup of all the data.
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\section{History of Git}
+\begin{frame}
+\frametitle{History of Git}
+ \begin{itemize}
+ \item During the early years of the Linux kernel maintenance (1991–2002), changes to the software were passed around as patches and archived files.
+\item In 2002, the Linux kernel project began using a proprietary DVCS called
+BitKeeper.
+\item In 2005, the relationship between the community that developed the Linux kernel and the commercial company that developed BitKeeper broke down, and the tool’s free-of-charge status
+was revoked. 
+\item This prompted the Linus Torvalds, to develop their own tool based on some of the lessons they learned while using BitKeeper.
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{History of Git}
+Properties of Git are:
+ \begin{itemize}
+ \item Speed
+\item  Simple design
+\item  Strong support for non-linear development (thousands of parallel branches)
+\item  Fully distributed
+\item  Able to handle large projects like the Linux kernel efficiently (speed and data size)
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\section{Git}
+\begin{frame}
+\frametitle{Git}
+ \begin{itemize}
+ \item Most other systems store information as a list of file-based changes.
+\end{itemize}
+\begin{figure}
+    \centering
+    \includegraphics[height=4cm,width=8cm]{vc.png}
+   \end{figure}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Git}
+ \begin{itemize}
+ \item Git thinks of its data more like a series of
+snapshots of a miniature filesystem. 
+\item With Git, every time you commit, or save the state of your
+project, Git basically takes a picture of what all your files look like at that moment and stores a
+reference to that snapshot. 
+\item Git thinks about its data more like a
+\textbf{stream of snapshots}.
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Git}
+\begin{figure}
+    \centering
+    \includegraphics[height=4cm,width=8cm]{git.png}
+   \end{figure}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Git Has Integrity}
+ \begin{itemize}
+ \item Git is checksummed before it is stored and is then referred to by that checksum.
+ \item So it’s impossible to change the contents of any file or directory without Git knowing about it.
+\item The mechanism that Git uses for this checksumming is called a SHA-1 hash. 
+\item This is a 40-character string composed of hexadecimal characters (0–9 and a–f) and calculated based on the contents of a file or directory structure in Git. [24b9da6552252987aa493b52f8696cd6d3b00373]
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Git Adds Data}
+ \begin{itemize}
+ \item Git, only add data to the Git database. 
+  \item  Git has three main states that your files can reside in: modified,
+staged, and committed.
+\end{itemize}
+\begin{figure}
+    \centering
+    \includegraphics[height=4cm,width=9cm]{git-stage1.png}
+   \end{figure}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Git Stages}
+ \begin{itemize}
+ \item Modified means that you have changed the file but have not committed it to your database yet.
+\item  Staged means that you have marked a modified file in its current version to go into your next
+commit snapshot.
+\item  Committed means that the data is safely stored in your local database.
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\section{Git Commands}
+\subsection{SETUP}
+\begin{frame}
+\frametitle{SETUP}
+ \begin{itemize}
+ \item GitHub is the largest host of source code in the world, and has been owned by Microsoft since 2018.
+ \item Go to https://github.com/join to create a GitHub account, with a gmail account.
+ \item Install Git for windows website: https://www.git-scm.com/.
+ \end{itemize}
+\end{frame}
+%------------------------------------------------
+\subsection{Git with Command Line}
+\begin{frame}
+\frametitle{Git with Command Line}
+ \begin{itemize}
+ \item \textbf{git --version}
+ \item Configure Git \\
+\textbf{git config --global user.name "github-username"} \\
+\textbf{git config --global user.email "github-email"}
+\item Creating Git Folder\\
+\textbf{mkdir myproject} \\
+\textbf{cd myproject}
+\item Initialize Git: \\
+\textbf{git init}
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Git New Files}
+ \begin{itemize}
+ \item Make a python file \\ \textbf{git status}
+ \item Tracked - files that Git knows about and are added to the repository
+\item Untracked - files that are in your working directory, but not added to the repository
+
+\textbf{git add file1.py}
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Git Staging Environment}
+ \begin{itemize}
+ \item Staged files are files that are ready to be committed to the repository we are working on. 
+ \item For adding all files. \\ \textbf{git add --all} \\ \textbf{git add .}
+ \item \textbf{git status}
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Git Commit}
+ \begin{itemize}
+ \item Move from stage to commit for our repo.
+ \item When we commit, we should always include a message.
+ \item \textbf{git commit -m "First release of Hello World!"}
+ \item Git Commit Log: \textbf{git log}
+ \item \textbf{git log –stat -M}: show all commit logs with indication of any
+paths that moved
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Git Help}
+ \begin{itemize}
+ \item \textbf{git command -help} -  See all the available options for the specific command
+\item \textbf{git help --all} -  See all possible commands
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{Git Branch}
+ \begin{itemize}
+ \item In Git, a branch is a new/separate version of the main repository.
+ \item \textbf{git branch images}
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\section{Github}
+\subsection{Projects in Github}
+\begin{frame}
+\frametitle{Projects in Github}
+ \begin{itemize}
+ \item Create a Repository on GitHub: Click on the + symbol at right corner, create a project repository.
+ \item Push Local Repository to GitHub: \textbf{git remote add origin https://github.com/****divya/Sapp2.git}
+ \item We can edit code in github.
+ \item Git Pull: It is used to pull all changes from a remote repository into a local repository.
+ \item \textbf{git pull origin}
+  \item Pushing local changes to github: \textbf{git push origin}
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{GitHub Branch}
+ \begin{itemize}
+\item On GitHub, access  repository and click the "master" branch button, create a new Branch.
+\item Now continue working on new branch in our local Git: \textbf{git pull}\\
+\textbf{git status}\\
+\textbf{git branch -a}
+\item Switch to a new branch: \textbf{git checkout photos}
+\item Make changes upto-date:\textbf{git pull}
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\begin{frame}
+\frametitle{GitHub Branch}
+ \begin{itemize}
+\item Push a Branch to GitHub: \textbf{git checkout -b update-readme}\\
+\textbf{git status}\\
+\textbf{git add README.md}
+\item Make changes upto-date:\textbf{git push origin update-readme}
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\subsection{Git Contribute}
+\begin{frame}
+\frametitle{Git Contribute}
+ \begin{itemize}
+\item Fork a Repository: A fork is a copy of a repository. 
+\item Allows to contribute to someone else's project or start your own project based on theirs.
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\end{document}
+%------------------------------------------------
