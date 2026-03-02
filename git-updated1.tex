@@ -300,19 +300,19 @@ staged, and committed.
 \end{itemize}
 \end{frame}
 %------------------------------------------------
-
-\subsection{Git Log}
+\subsection{Git Diff}
 \begin{frame}
-\frametitle{Git Log}
+\frametitle{Git Diff}
  \begin{itemize}
-\item To check the current status of your project
-\textbf{git status} \\
-\item Tracked - files that Git knows about and are added to the repository
-\item Untracked - files that are in your working directory, but not added to the repository
-
+\item  The git status command gives us a
+great overview of the files that have changed, but it does not show us
+what the changes actually are.
+\item Actual changes that were made can be viewed with the \textbf{git diff}
+command.
 \end{itemize}
 \end{frame}
 %------------------------------------------------
+\subsection{Git Commit}
 \begin{frame}
 \frametitle{Git Commit}
 \begin{figure}
@@ -333,6 +333,15 @@ paths that moved
 \end{itemize}
 \end{frame}
 %------------------------------------------------
+\subsection{Git Log}
+\begin{frame}
+\frametitle{Git Log}
+ \begin{itemize}
+\item  to list all of the previous commits, use \textbf{git log}
+command.
+\end{itemize}
+\end{frame}
+%------------------------------------------------
 \begin{frame}
 \frametitle{Git Help}
  \begin{itemize}
@@ -346,6 +355,8 @@ paths that moved
  \begin{itemize}
  \item In Git, a branch is a new/separate version of the main repository.
  \item \textbf{git branch images}
+ \item Get the name of branches \textbf{git branch -a}
+\item Switch to a new branch: \textbf{git checkout images}
 \end{itemize}
 \end{frame}
 %------------------------------------------------
@@ -374,31 +385,9 @@ paths that moved
 \end{itemize}
 \end{frame}
 %------------------------------------------------
+\subsection{Contribution in Projects}
 \begin{frame}
-\frametitle{GitHub Branch}
- \begin{itemize}
-\item On GitHub, access  repository and click the "master" branch button, create a new Branch.
-\item Now continue working on new branch in our local Git: \textbf{git pull}\\
-\textbf{git status}\\
-\textbf{git branch -a}
-\item Switch to a new branch: \textbf{git checkout photos}
-\item Make changes upto-date:\textbf{git pull}
-\end{itemize}
-\end{frame}
-%------------------------------------------------
-\begin{frame}
-\frametitle{GitHub Branch}
- \begin{itemize}
-\item Push a Branch to GitHub: \textbf{git checkout -b update-readme}\\
-\textbf{git status}\\
-\textbf{git add README.md}
-\item Make changes upto-date:\textbf{git push origin update-readme}
-\end{itemize}
-\end{frame}
-%------------------------------------------------
-\subsection{Git Contribute}
-\begin{frame}
-\frametitle{Git Contribute}
+\frametitle{Contribution in Projects}
  \begin{itemize}
 \item Fork a Repository: A fork is a copy of a repository. 
 \item Allows to contribute to someone else's project or start your own project based on theirs.
