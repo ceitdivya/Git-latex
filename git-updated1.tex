@@ -154,7 +154,7 @@ Properties of Git are:
 \begin{frame}
 \frametitle{Git}
  \begin{itemize}
-  \item Install Git for windows website: https://www.git-scm.com/.
+
  \item Most other systems store information as a list of file-based changes.
 \end{itemize}
 \begin{figure}
@@ -194,8 +194,18 @@ reference to that snapshot.
 \end{itemize}
 \end{frame}
 %------------------------------------------------
-\section{Git Commands}
-\subsection{A quick tour of the command line}
+\section{Git with Command Line}
+\subsection{Installation}
+\begin{frame}
+\frametitle{Installation}
+ \begin{itemize}
+ \item Go to the link, https://git-scm.com/install/windows
+ \item Once you have installed Git, in order to check the version of Git that
+you have installed on your machine, \textbf{git --version}
+\end{itemize}
+\end{frame}
+ %------------------------------------------------
+ \subsection{A quick tour of the command line}
 \begin{frame}
 \frametitle{A quick tour of the command line}
  \begin{itemize}
@@ -208,14 +218,21 @@ reference to that snapshot.
 \end{itemize}
 \end{frame}
  %------------------------------------------------
-\subsection{Git with Command Line}
+\subsection{Git Configuration}
 \begin{frame}
-\frametitle{Git with Command Line}
+\frametitle{Git Configuration}
  \begin{itemize}
- \item \textbf{git --version}
- \item Configure Git \\
 \textbf{git config --global user.name "github-username"} \\
 \textbf{git config --global user.email "github-email"}
+\item check your current
+Git configuration with the following command \textbf{git config --list}
+\end{itemize}
+\end{frame}
+ %------------------------------------------------
+\subsection{Initializing a Git project}
+\begin{frame}
+\frametitle{Initializing a Git project}
+ \begin{itemize}
 \item Creating Git Folder\\
 \textbf{mkdir myproject} \\
 \textbf{cd myproject}
@@ -229,9 +246,21 @@ reference to that snapshot.
 \end{itemize}
 \end{frame}
 %------------------------------------------------
-
+\subsection{Git Status}
 \begin{frame}
-\frametitle{Git Adds Data}
+\frametitle{Git Status}
+ \begin{itemize}
+\item To check the current status of your project
+\textbf{git status} \\
+\item Tracked - files that Git knows about and are added to the repository
+\item Untracked - files that are in your working directory, but not added to the repository
+
+\end{itemize}
+\end{frame}
+%------------------------------------------------
+\subsection{Git Add}
+\begin{frame}
+\frametitle{Git Add}
  \begin{itemize}
  \item Git, only add data to the Git database. 
   \item  Git has three main states that your files can reside in: modified,
@@ -254,13 +283,11 @@ staged, and committed.
 %------------------------------------------------
 
 \begin{frame}
-\frametitle{Git New Files}
+\frametitle{Git Add}
  \begin{itemize}
- \item Make a python file \\ \textbf{git status}
- \item Tracked - files that Git knows about and are added to the repository
-\item Untracked - files that are in your working directory, but not added to the repository
-
-\textbf{git add file1.py}
+ \item Make a file\\ \textbf{git status}
+ 
+\textbf{git add file1.txt}
 \end{itemize}
 \end{frame}
 %------------------------------------------------
